@@ -1,0 +1,62 @@
+---
+title: "UpdateFields"
+second_title: "Aspose.Words for .NET"
+description: "Discover how the SaveOptions UpdateFields property optimizes document saving by updating specific field types before converting to fixed formats. Default, true."
+type: docs
+url: "/net/aspose.words.saving/saveoptions/updatefields/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/saveoptions/updatefields/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:54:32+00:00"
+---
+## SaveOptions.UpdateFields property {#saveoptionsupdatefields-property}
+
+Gets or sets a value determining if fields of certain types should be updated before saving the document to a fixed page format. Default value for this property is `true`.
+
+```csharp
+public bool UpdateFields { get; set; }
+```
+
+## Remarks {#remarks}
+
+Allows to specify whether to mimic or not MS Word behavior.
+
+## Examples {#examples}
+
+Shows how to update all the fields in a document immediately before saving it to PDF.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+// Insert text with PAGE and NUMPAGES fields. These fields do not display the correct value in real time.
+// We will need to manually update them using updating methods such as "Field.Update()", and "Document.UpdateFields()"
+// each time we need them to display accurate values.
+builder.Write("Page ");
+builder.InsertField("PAGE", "");
+builder.Write(" of ");
+builder.InsertField("NUMPAGES", "");
+builder.InsertBreak(BreakType.PageBreak);
+builder.Writeln("Hello World!");
+
+// Create a "PdfSaveOptions" object that we can pass to the document's "Save" method
+// to modify how that method converts the document to .PDF.
+PdfSaveOptions options = new PdfSaveOptions();
+
+// Set the "UpdateFields" property to "false" to not update all the fields in a document right before a save operation.
+// This is the preferable option if we know that all our fields will be up to date before saving.
+// Set the "UpdateFields" property to "true" to iterate through all the document
+// fields and update them before we save it as a PDF. This will make sure that all the fields will display
+// the most accurate values in the PDF.
+options.UpdateFields = updateFields;
+
+// We can clone PdfSaveOptions objects.
+Assert.That(options.Clone(), Is.Not.SameAs(options));
+
+doc.Save(ArtifactsDir + "PdfSaveOptions.UpdateFields.pdf", options);
+```
+
+### See Also {#see-also}
+
+* class [SaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

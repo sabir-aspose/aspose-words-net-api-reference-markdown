@@ -1,0 +1,56 @@
+---
+title: "IBibliographyStylesProvider"
+second_title: "Aspose.Words for .NET"
+description: "Enhance your document formatting with the Aspose.Words.IBibliographyStylesProvider interface, perfect for customizing bibliography styles in citations."
+type: docs
+url: "/net/aspose.words.fields/ibibliographystylesprovider/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.fields/ibibliographystylesprovider/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:36:56+00:00"
+---
+## IBibliographyStylesProvider interface {#ibibliographystylesprovider-interface}
+
+Implement this interface to provide bibliography style for the [`FieldBibliography`](../fieldbibliography/) and [`FieldCitation`](../fieldcitation/) fields when they’re updated.
+
+```csharp
+public interface IBibliographyStylesProvider
+```
+
+## Methods {#methods}
+
+| Name | Description |
+| --- | --- |
+| [GetStyle](../../aspose.words.fields/ibibliographystylesprovider/getstyle/)(*string*) | Returns bibliography style. |
+
+## Examples {#examples}
+
+Shows how to override built-in styles or provide custom one.
+
+```csharp
+Document doc = new Document(MyDir + "Bibliography.docx");
+
+// If the document already has a style you can change it with the following code:
+// doc.Bibliography.BibliographyStyle = "Bibliography custom style.xsl";
+
+doc.FieldOptions.BibliographyStylesProvider = new BibliographyStylesProvider();
+doc.UpdateFields();
+
+doc.Save(ArtifactsDir + "Field.ChangeBibliographyStyles.docx");
+```
+
+Shows how to override built-in styles or provide custom one (BibliographyStylesProvider).
+
+```csharp
+public class BibliographyStylesProvider : IBibliographyStylesProvider
+{
+    Stream IBibliographyStylesProvider.GetStyle(string styleFileName)
+    {
+        return File.OpenRead(MyDir + "Bibliography custom style.xsl");
+    }
+}
+```
+
+### See Also {#see-also}
+
+* namespace [Aspose.Words.Fields](../../aspose.words.fields/)
+* assembly [Aspose.Words](../../)

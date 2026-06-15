@@ -1,0 +1,54 @@
+---
+title: "IsHidden"
+second_title: "Aspose.Words for .NET"
+description: "Discover the ChartLegendEntry IsHidden property, control chart legend visibility effortlessly. Enhance your data presentation with this simple toggle feature!"
+type: docs
+url: "/net/aspose.words.drawing.charts/chartlegendentry/ishidden/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.drawing.charts/chartlegendentry/ishidden/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:18:43+00:00"
+---
+## ChartLegendEntry.IsHidden property {#chartlegendentryishidden-property}
+
+Gets or sets a value indicating whether this entry is hidden in the chart legend. The default value is **false**.
+
+```csharp
+public bool IsHidden { get; set; }
+```
+
+## Remarks {#remarks}
+
+When a chart legend entry is hidden, it does not affect the corresponding chart series or trendline that is still displayed on the chart.
+
+## Examples {#examples}
+
+Shows how to work with a legend entry for chart series.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+Shape shape = builder.InsertChart(ChartType.Column, 432, 252);
+
+Chart chart = shape.Chart;
+ChartSeriesCollection series = chart.Series;
+series.Clear();
+
+string[] categories = new string[] { "AW Category 1", "AW Category 2" };
+
+ChartSeries series1 = series.Add("Series 1", categories, new double[] { 1, 2 });
+series.Add("Series 2", categories, new double[] { 3, 4 });
+series.Add("Series 3", categories, new double[] { 5, 6 });
+series.Add("Series 4", categories, new double[] { 0, 0 });
+
+ChartLegendEntryCollection legendEntries = chart.Legend.LegendEntries;
+legendEntries[3].IsHidden = true;
+
+doc.Save(ArtifactsDir + "Charts.LegendEntries.docx");
+```
+
+### See Also {#see-also}
+
+* class [ChartLegendEntry](../)
+* namespace [Aspose.Words.Drawing.Charts](../../../aspose.words.drawing.charts/)
+* assembly [Aspose.Words](../../../)

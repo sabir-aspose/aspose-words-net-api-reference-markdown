@@ -1,0 +1,62 @@
+---
+title: "ExportFormFields"
+second_title: "Aspose.Words for .NET"
+description: "Discover how the HtmlFixedSaveOptions ExportFormFields property enhances your document exports by keeping form fields interactive, improving user experience."
+type: docs
+url: "/net/aspose.words.saving/htmlfixedsaveoptions/exportformfields/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/htmlfixedsaveoptions/exportformfields/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:50:35+00:00"
+---
+## HtmlFixedSaveOptions.ExportFormFields property {#htmlfixedsaveoptionsexportformfields-property}
+
+Gets or sets indication of whether form fields are exported as interactive items (as ‘input’ tag) rather than converted to text or graphics.
+
+```csharp
+public bool ExportFormFields { get; set; }
+```
+
+## Examples {#examples}
+
+Shows how to export form fields to Html.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+builder.InsertCheckBox("CheckBox", false, 15);
+
+// When we export a document with form fields to .html,
+// there are two ways in which Aspose.Words can export form fields.
+// Setting the "ExportFormFields" flag to "true" will export them as interactive objects.
+// Setting this flag to "false" will display form fields as plain text.
+// This will freeze them at their current value, and prevent the reader of our HTML document
+// from being able to interact with them.
+HtmlFixedSaveOptions htmlFixedSaveOptions = new HtmlFixedSaveOptions
+{
+    ExportFormFields = exportFormFields
+};
+
+doc.Save(ArtifactsDir + "HtmlFixedSaveOptions.ExportFormFields.html", htmlFixedSaveOptions);
+
+string outDocContents = File.ReadAllText(ArtifactsDir + "HtmlFixedSaveOptions.ExportFormFields.html");
+
+if (exportFormFields)
+{
+    Assert.That(Regex.Match(outDocContents,
+        "<a name=\"CheckBox\" style=\"left:0pt; top:0pt;\"></a>" +
+        "<input style=\"position:absolute; left:0pt; top:0pt;\" type=\"checkbox\" name=\"CheckBox\" />").Success, Is.True);
+}
+else
+{
+    Assert.That(Regex.Match(outDocContents,
+        "<a name=\"CheckBox\" style=\"left:0pt; top:0pt;\"></a>" +
+        "<div class=\"awdiv\" style=\"left:0.8pt; top:0.8pt; width:14.25pt; height:14.25pt; border:solid 0.75pt #000000;\"").Success, Is.True);
+}
+```
+
+### See Also {#see-also}
+
+* class [HtmlFixedSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

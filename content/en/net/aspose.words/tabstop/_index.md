@@ -1,0 +1,76 @@
+---
+title: "TabStop"
+second_title: "Aspose.Words for .NET"
+description: "Discover the Aspose.Words.TabStop class, your solution for custom tab stops in document formatting. Enhance your documents with precision and ease!"
+type: docs
+url: "/net/aspose.words/tabstop/"
+source_url: "https://reference.aspose.com/words/net/aspose.words/tabstop/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T11:15:34+00:00"
+---
+## TabStop class {#tabstop-class}
+
+Represents a single custom tab stop. The `TabStop` object is a member of the [`TabStopCollection`](../tabstopcollection/) collection.
+
+To learn more, visit the [Aspose.Words Document Object Model (DOM)](https://docs.aspose.com/words/net/aspose-words-document-object-model/) documentation article.
+
+```csharp
+public sealed class TabStop
+```
+
+## Constructors {#constructors}
+
+| Name | Description |
+| --- | --- |
+| [TabStop](tabstop/#constructor)(*double*) | Initializes a new instance of this class. |
+| [TabStop](tabstop/#constructor_1)(*double, [TabAlignment](../tabalignment/), [TabLeader](../tableader/)*) | Initializes a new instance of this class. |
+
+## Properties {#properties}
+
+| Name | Description |
+| --- | --- |
+| [Alignment](../../aspose.words/tabstop/alignment/) { get; set; } | Gets or sets the alignment of text at this tab stop. |
+| [IsClear](../../aspose.words/tabstop/isclear/) { get; } | Returns `true` if this tab stop clears any existing tab stops in this position. |
+| [Leader](../../aspose.words/tabstop/leader/) { get; set; } | Gets or sets the type of the leader line displayed under the tab character. |
+| [Position](../../aspose.words/tabstop/position/) { get; } | Gets the position of the tab stop in points. |
+
+## Methods {#methods}
+
+| Name | Description |
+| --- | --- |
+| [Equals](../../aspose.words/tabstop/equals/#equals)(*TabStop*) | Compares with the specified `TabStop`. |
+| override [GetHashCode](../../aspose.words/tabstop/gethashcode/)() | Calculates hash code for this object. |
+
+## Remarks {#remarks}
+
+Normally, a tab stop specifies a position where a tab stop exists. But because tab stops can be inherited from parent styles, it might be needed for the child object to define explicitly that there is no tab stop at a given position. To clear an inherited tab stop at a given position, create a `TabStop` object and set [`Alignment`](./alignment/) to Clear.
+
+For more information see [`TabStopCollection`](../tabstopcollection/).
+
+## Examples {#examples}
+
+Shows how to modify the position of the right tab stop in TOC related paragraphs.
+
+```csharp
+Document doc = new Document(MyDir + "Table of contents.docx");
+
+// Iterate through all paragraphs with TOC result-based styles; this is any style between TOC and TOC9.
+foreach (Paragraph para in doc.GetChildNodes(NodeType.Paragraph, true))
+    if (para.ParagraphFormat.Style.StyleIdentifier >= StyleIdentifier.Toc1 &&
+        para.ParagraphFormat.Style.StyleIdentifier <= StyleIdentifier.Toc9)
+    {
+        // Get the first tab used in this paragraph, this should be the tab used to align the page numbers.
+        TabStop tab = para.ParagraphFormat.TabStops[0];
+
+        // Replace the first default tab, stop with a custom tab stop.
+        para.ParagraphFormat.TabStops.RemoveByPosition(tab.Position);
+        para.ParagraphFormat.TabStops.Add(tab.Position - 50, tab.Alignment, tab.Leader);
+    }
+
+doc.Save(ArtifactsDir + "Styles.ChangeTocsTabStops.docx");
+```
+
+### See Also {#see-also}
+
+* namespace [Aspose.Words](../../aspose.words/)
+* assembly [Aspose.Words](../../)

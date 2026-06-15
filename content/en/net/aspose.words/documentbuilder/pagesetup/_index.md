@@ -1,0 +1,55 @@
+---
+title: "PageSetup"
+second_title: "Aspose.Words for .NET"
+description: "Explore the DocumentBuilder PageSetup property to access current page and section settings, enhancing your document formatting and layout efficiency."
+type: docs
+url: "/net/aspose.words/documentbuilder/pagesetup/"
+source_url: "https://reference.aspose.com/words/net/aspose.words/documentbuilder/pagesetup/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T11:06:22+00:00"
+---
+## DocumentBuilder.PageSetup property {#documentbuilderpagesetup-property}
+
+Returns an object that represents current page setup and section properties.
+
+```csharp
+public PageSetup PageSetup { get; }
+```
+
+## Examples {#examples}
+
+Shows how to apply and revert page setup settings to sections in a document.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+// Modify the page setup properties for the builder's current section and add text.
+builder.PageSetup.Orientation = Orientation.Landscape;
+builder.PageSetup.VerticalAlignment = PageVerticalAlignment.Center;
+builder.Writeln("This is the first section, which landscape oriented with vertically centered text.");
+
+// If we start a new section using a document builder,
+// it will inherit the builder's current page setup properties.
+builder.InsertBreak(BreakType.SectionBreakNewPage);
+
+Assert.That(doc.Sections[1].PageSetup.Orientation, Is.EqualTo(Orientation.Landscape));
+Assert.That(doc.Sections[1].PageSetup.VerticalAlignment, Is.EqualTo(PageVerticalAlignment.Center));
+
+// We can revert its page setup properties to their default values using the "ClearFormatting" method.
+builder.PageSetup.ClearFormatting();
+
+Assert.That(doc.Sections[1].PageSetup.Orientation, Is.EqualTo(Orientation.Portrait));
+Assert.That(doc.Sections[1].PageSetup.VerticalAlignment, Is.EqualTo(PageVerticalAlignment.Top));
+
+builder.Writeln("This is the second section, which is in default Letter paper size, portrait orientation and top alignment.");
+
+doc.Save(ArtifactsDir + "PageSetup.ClearFormatting.docx");
+```
+
+### See Also {#see-also}
+
+* class [PageSetup](../../pagesetup/)
+* class [DocumentBuilder](../)
+* namespace [Aspose.Words](../../../aspose.words/)
+* assembly [Aspose.Words](../../../)

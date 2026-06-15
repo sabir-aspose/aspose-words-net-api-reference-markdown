@@ -1,0 +1,29 @@
+---
+title: "ITextShaperFactory"
+second_title: "Aspose.Words for .NET"
+description: "Discover the Aspose.Words.ITextShaperFactory interface for creating custom ITextShaper implementations, enhancing text shaping in your applications."
+type: docs
+url: "/net/aspose.words.shaping/itextshaperfactory/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.shaping/itextshaperfactory/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:58:00+00:00"
+---
+## ITextShaperFactory interface {#itextshaperfactory-interface}
+
+An interface of a factory for constructing [`ITextShaper`](../itextshaper/) implementations.
+
+```csharp
+public interface ITextShaperFactory
+```
+
+## Methods {#methods}
+
+| Name | Description |
+| --- | --- |
+| [GetTextShaper](../../aspose.words.shaping/itextshaperfactory/gettextshaper/#gettextshaper_1)(*string, int*) | Returns new instance of a text shaper for the font specified by *fontPath* and *faceIndex*. |
+| [GetTextShaper](../../aspose.words.shaping/itextshaperfactory/gettextshaper/#gettextshaper)(*string, byte[], int*) | Returns new instance of a text shaper for the font represented by *fontBlob* and *faceIndex*. |
+
+### See Also {#see-also}
+
+* namespace [Aspose.Words.Shaping](../../aspose.words.shaping/)
+* assembly [Aspose.Words](../../)

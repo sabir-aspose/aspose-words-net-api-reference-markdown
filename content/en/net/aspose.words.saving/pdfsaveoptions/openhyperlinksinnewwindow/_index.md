@@ -1,0 +1,52 @@
+---
+title: "OpenHyperlinksInNewWindow"
+second_title: "Aspose.Words for .NET"
+description: "Control hyperlink behavior in your PDF with PdfSaveOptions. Easily set links to open in a new window or tab for enhanced user experience."
+type: docs
+url: "/net/aspose.words.saving/pdfsaveoptions/openhyperlinksinnewwindow/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/pdfsaveoptions/openhyperlinksinnewwindow/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:53:54+00:00"
+---
+## PdfSaveOptions.OpenHyperlinksInNewWindow property {#pdfsaveoptionsopenhyperlinksinnewwindow-property}
+
+Gets or sets a value determining whether hyperlinks in the output Pdf document are forced to be opened in a new window (or tab) of a browser.
+
+```csharp
+public bool OpenHyperlinksInNewWindow { get; set; }
+```
+
+## Remarks {#remarks}
+
+The default value is `false`. When this value is set to `true` hyperlinks are saved using JavaScript code. JavaScript code is `app.launchURL("URL", true);`, where `URL` is a hyperlink.
+
+Note that if this option is set to `true` hyperlinks can’t work in some PDF readers e.g. Chrome, Firefox.
+
+JavaScript actions are prohibited by PDF/A-1, PDF/A-2 and PDF/A-3 compliance. The `false` value will be used automatically in this case.
+
+## Examples {#examples}
+
+Shows how to save hyperlinks in a document we convert to PDF so that they open new pages when we click on them.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+builder.InsertHyperlink("Testlink", @"https://www.google.com/search?q=%20aspose", false);
+
+// Create a "PdfSaveOptions" object that we can pass to the document's "Save" method
+// to modify how that method converts the document to .PDF.
+PdfSaveOptions options = new PdfSaveOptions();
+
+// Set the "OpenHyperlinksInNewWindow" property to "true" to save all hyperlinks using Javascript code
+// that forces readers to open these links in new windows/browser tabs.
+// Set the "OpenHyperlinksInNewWindow" property to "false" to save all hyperlinks normally.
+options.OpenHyperlinksInNewWindow = openHyperlinksInNewWindow;
+
+doc.Save(ArtifactsDir + "PdfSaveOptions.OpenHyperlinksInNewWindow.pdf", options);
+```
+
+### See Also {#see-also}
+
+* class [PdfSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

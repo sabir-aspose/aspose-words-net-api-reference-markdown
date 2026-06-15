@@ -1,0 +1,41 @@
+---
+title: "ShowPageBorder"
+second_title: "Aspose.Words for .NET"
+description: "Discover the SvgSaveOptions ShowPageBorder property to customize your page outline. Control borders effortlessly\u2014default setting is true for easy use!"
+type: docs
+url: "/net/aspose.words.saving/svgsaveoptions/showpageborder/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/svgsaveoptions/showpageborder/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:54:46+00:00"
+---
+## SvgSaveOptions.ShowPageBorder property {#svgsaveoptionsshowpageborder-property}
+
+Controls whether a border is added to the outline of the page. Default is `true`.
+
+```csharp
+public bool ShowPageBorder { get; set; }
+```
+
+## Examples {#examples}
+
+Shows how to mimic the properties of images when converting a .docx document to .svg.
+
+```csharp
+Document doc = new Document(MyDir + "Document.docx");
+
+// Configure the SvgSaveOptions object to save with no page borders or selectable text.
+SvgSaveOptions options = new SvgSaveOptions
+{
+    FitToViewPort = true,
+    ShowPageBorder = false,
+    TextOutputMode = SvgTextOutputMode.UsePlacedGlyphs
+};
+
+doc.Save(ArtifactsDir + "SvgSaveOptions.SaveLikeImage.svg", options);
+```
+
+### See Also {#see-also}
+
+* class [SvgSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

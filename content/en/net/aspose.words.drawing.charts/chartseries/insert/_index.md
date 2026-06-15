@@ -1,0 +1,141 @@
+---
+title: "Insert"
+second_title: "Aspose.Words for .NET"
+description: "Effortlessly enhance your charts with the ChartSeries Insert method. Insert X values at any index, optimizing your data visualization with ease!"
+type: docs
+url: "/net/aspose.words.drawing.charts/chartseries/insert/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.drawing.charts/chartseries/insert/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:19:07+00:00"
+---
+## Insert(*int, [ChartXValue](../../chartxvalue/)*) {#insert}
+
+Inserts the specified X value into the chart series at the specified index. If the series supports Y values and bubble sizes, they will be empty for the X value.
+
+```csharp
+public void Insert(int index, ChartXValue xValue)
+```
+
+## Remarks {#remarks}
+
+The corresponding data point with default formatting will be inserted into the data point collection. And, if data labels are displayed, the corresponding data label with default formatting will be inserted too.
+
+## Examples {#examples}
+
+Shows how to insert data into a chart series.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+Shape shape = builder.InsertChart(ChartType.Line, 432, 252);
+Chart chart = shape.Chart;
+ChartSeries series1 = chart.Series[0];
+
+// Clear X and Y values of the first series.
+series1.ClearValues();
+// Populate the series with data.
+series1.Insert(0, ChartXValue.FromDouble(3));
+series1.Insert(1, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10));
+series1.Insert(2, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10));
+series1.Insert(3, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10), 10);
+
+doc.Save(ArtifactsDir + "Charts.PopulateChartWithData.docx");
+```
+
+### See Also {#see-also}
+
+* class [ChartXValue](../../chartxvalue/)
+* class [ChartSeries](../)
+* namespace [Aspose.Words.Drawing.Charts](../../../aspose.words.drawing.charts/)
+* assembly [Aspose.Words](../../../)
+
+---
+
+## Insert(*int, [ChartXValue](../../chartxvalue/), [ChartYValue](../../chartyvalue/)*) {#insert_1}
+
+Inserts the specified X and Y values into the chart series at the specified index.
+
+```csharp
+public void Insert(int index, ChartXValue xValue, ChartYValue yValue)
+```
+
+## Remarks {#remarks-1}
+
+The corresponding data point with default formatting will be inserted into the data point collection. And, if data labels are displayed, the corresponding data label with default formatting will be inserted too.
+
+## Examples {#examples-1}
+
+Shows how to insert data into a chart series.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+Shape shape = builder.InsertChart(ChartType.Line, 432, 252);
+Chart chart = shape.Chart;
+ChartSeries series1 = chart.Series[0];
+
+// Clear X and Y values of the first series.
+series1.ClearValues();
+// Populate the series with data.
+series1.Insert(0, ChartXValue.FromDouble(3));
+series1.Insert(1, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10));
+series1.Insert(2, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10));
+series1.Insert(3, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10), 10);
+
+doc.Save(ArtifactsDir + "Charts.PopulateChartWithData.docx");
+```
+
+### See Also {#see-also-1}
+
+* class [ChartXValue](../../chartxvalue/)
+* class [ChartYValue](../../chartyvalue/)
+* class [ChartSeries](../)
+* namespace [Aspose.Words.Drawing.Charts](../../../aspose.words.drawing.charts/)
+* assembly [Aspose.Words](../../../)
+
+---
+
+## Insert(*int, [ChartXValue](../../chartxvalue/), [ChartYValue](../../chartyvalue/), double*) {#insert_2}
+
+Inserts the specified X value, Y value and bubble size into the chart series at the specified index.
+
+```csharp
+public void Insert(int index, ChartXValue xValue, ChartYValue yValue, double bubbleSize)
+```
+
+## Remarks {#remarks-2}
+
+The corresponding data point with default formatting will be inserted into the data point collection. And, if data labels are displayed, the corresponding data label with default formatting will be inserted too.
+
+## Examples {#examples-2}
+
+Shows how to insert data into a chart series.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+Shape shape = builder.InsertChart(ChartType.Line, 432, 252);
+Chart chart = shape.Chart;
+ChartSeries series1 = chart.Series[0];
+
+// Clear X and Y values of the first series.
+series1.ClearValues();
+// Populate the series with data.
+series1.Insert(0, ChartXValue.FromDouble(3));
+series1.Insert(1, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10));
+series1.Insert(2, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10));
+series1.Insert(3, ChartXValue.FromDouble(3), ChartYValue.FromDouble(10), 10);
+
+doc.Save(ArtifactsDir + "Charts.PopulateChartWithData.docx");
+```
+
+### See Also {#see-also-2}
+
+* class [ChartXValue](../../chartxvalue/)
+* class [ChartYValue](../../chartyvalue/)
+* class [ChartSeries](../)
+* namespace [Aspose.Words.Drawing.Charts](../../../aspose.words.drawing.charts/)
+* assembly [Aspose.Words](../../../)

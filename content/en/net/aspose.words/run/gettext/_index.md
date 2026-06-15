@@ -1,0 +1,118 @@
+---
+title: "GetText"
+second_title: "Aspose.Words for .NET"
+description: "Effortlessly retrieve text using the GetText method. Simplify your coding with this essential tool for efficient text management."
+type: docs
+url: "/net/aspose.words/run/gettext/"
+source_url: "https://reference.aspose.com/words/net/aspose.words/run/gettext/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T11:13:53+00:00"
+---
+## Run.GetText method {#rungettext-method}
+
+Gets the text of the run.
+
+```csharp
+public override string GetText()
+```
+
+### Return Value {#return-value}
+
+The text of the run.
+
+## Examples {#examples}
+
+Shows how to print the node structure of every header and footer in a document.
+
+```csharp
+Document doc = new Document(MyDir + "DocumentVisitor-compatible features.docx");
+HeaderFooterStructurePrinter visitor = new HeaderFooterStructurePrinter();
+
+// When we get a composite node to accept a document visitor, the visitor visits the accepting node,
+// and then traverses all the node's children in a depth-first manner.
+// The visitor can read and modify each visited node.
+doc.Accept(visitor);
+
+Console.WriteLine(visitor.GetText());
+
+// An alternative way of accessing a document's header/footers section-by-section is by accessing the collection.
+HeaderFooter[] headerFooters = doc.FirstSection.HeadersFooters.ToArray();
+Assert.That(headerFooters.Length, Is.EqualTo(3));
+```
+
+Shows how to print the node structure of every header and footer in a document (HeaderFooterStructurePrinter).
+
+```csharp
+/// <summary>
+/// Traverses a node's non-binary tree of child nodes.
+/// Creates a map in the form of a string of all encountered HeaderFooter nodes and their children.
+/// </summary>
+public class HeaderFooterStructurePrinter : DocumentVisitor
+{
+    public HeaderFooterStructurePrinter()
+    {
+        mBuilder = new StringBuilder();
+        mVisitorIsInsideHeaderFooter = false;
+    }
+
+    public string GetText()
+    {
+        return mBuilder.ToString();
+    }
+
+    /// <summary>
+    /// Called when a Run node is encountered in the document.
+    /// </summary>
+    public override VisitorAction VisitRun(Run run)
+    {
+        if (mVisitorIsInsideHeaderFooter) IndentAndAppendLine("[Run] \"" + run.GetText() + "\"");
+
+        return VisitorAction.Continue;
+    }
+
+    /// <summary>
+    /// Called when a HeaderFooter node is encountered in the document.
+    /// </summary>
+    public override VisitorAction VisitHeaderFooterStart(HeaderFooter headerFooter)
+    {
+        IndentAndAppendLine("[HeaderFooter start] HeaderFooterType: " + headerFooter.HeaderFooterType);
+        mDocTraversalDepth++;
+        mVisitorIsInsideHeaderFooter = true;
+
+        return VisitorAction.Continue;
+    }
+
+    /// <summary>
+    /// Called after all the child nodes of a HeaderFooter node have been visited.
+    /// </summary>
+    public override VisitorAction VisitHeaderFooterEnd(HeaderFooter headerFooter)
+    {
+        mDocTraversalDepth--;
+        IndentAndAppendLine("[HeaderFooter end]");
+        mVisitorIsInsideHeaderFooter = false;
+
+        return VisitorAction.Continue;
+    }
+
+    /// <summary>
+    /// Append a line to the StringBuilder, and indent it depending on how deep the visitor is into the document tree.
+    /// </summary>
+    /// <param name="text"></param>
+    private void IndentAndAppendLine(string text)
+    {
+        for (int i = 0; i < mDocTraversalDepth; i++) mBuilder.Append("|  ");
+
+        mBuilder.AppendLine(text);
+    }
+
+    private bool mVisitorIsInsideHeaderFooter;
+    private int mDocTraversalDepth;
+    private readonly StringBuilder mBuilder;
+}
+```
+
+### See Also {#see-also}
+
+* class [Run](../)
+* namespace [Aspose.Words](../../../aspose.words/)
+* assembly [Aspose.Words](../../../)

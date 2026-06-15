@@ -1,0 +1,24 @@
+---
+title: "GetEnumerator"
+second_title: "Aspose.Words for .NET"
+description: "Discover the ListCollection GetEnumerator method to easily access and iterate through document lists. Enhance your coding efficiency today!"
+type: docs
+url: "/net/aspose.words.lists/listcollection/getenumerator/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.lists/listcollection/getenumerator/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:40:03+00:00"
+---
+## ListCollection.GetEnumerator method {#listcollectiongetenumerator-method}
+
+Gets the enumerator object that will enumerate lists in the document.
+
+```csharp
+public IEnumerator<List> GetEnumerator()
+```
+
+### See Also {#see-also}
+
+* class [List](../../list/)
+* class [ListCollection](../)
+* namespace [Aspose.Words.Lists](../../../aspose.words.lists/)
+* assembly [Aspose.Words](../../../)

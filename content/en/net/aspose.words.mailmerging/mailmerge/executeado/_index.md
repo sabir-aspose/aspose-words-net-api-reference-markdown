@@ -1,0 +1,86 @@
+---
+title: "ExecuteADO"
+second_title: "Aspose.Words for .NET"
+description: "Streamline your document creation with the MailMerge ExecuteADO method. Effortlessly merge ADO Recordset data for efficient, personalized output."
+type: docs
+url: "/net/aspose.words.mailmerging/mailmerge/executeado/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.mailmerging/mailmerge/executeado/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:43:22+00:00"
+---
+## MailMerge.ExecuteADO method {#mailmergeexecuteado-method}
+
+Performs mail merge from an ADO Recordset object into the document.
+
+```csharp
+public void ExecuteADO(object recordset)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| recordset | Object | ADO Recordset or Record object. |
+
+## Remarks {#remarks}
+
+This method is useful when you intend to use Aspose.Words classes as COM objects from unmanaged code such as an application built using ASP or Visual Basic 6.0.
+
+This method ignores the RemoveUnusedRegions option.
+
+For more information see description of [`Execute`](../execute/).
+
+## Examples {#examples}
+
+Shows how to run a mail merge with data from an ADO dataset.
+
+```csharp
+Document doc = CreateSourceDocADOMailMerge();
+
+// To work with ADO DataSets, we will need to add a reference to the Microsoft ActiveX Data Objects library,
+// which is included in the .NET distribution and stored in "adodb.dll".
+Interop.ADODB.Connection connection = new Interop.ADODB.Connection();
+
+// Create a connection string that points to the "Northwind" database file
+// in our local file system and open a connection.
+string connectionString = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + DatabaseDir + "Northwind.accdb";
+connection.Open(connectionString);
+
+// Populate our DataSet by running an SQL command on our database.
+// The names of the columns in the result table will need to correspond
+// to the values of the MERGEFIELDS that will accommodate our data.
+const string command = @"SELECT ProductName, QuantityPerUnit, UnitPrice FROM Products";
+
+Interop.ADODB.Recordset recordset = new Interop.ADODB.Recordset();
+recordset.Open(command, connection);
+
+// Execute the mail merge and save the document.
+doc.MailMerge.ExecuteADO(recordset);
+doc.Save(ArtifactsDir + "MailMerge.ExecuteADO.docx");
+```
+
+Shows how to run a mail merge with data from an ADO dataset (CreateSourceDocADOMailMerge).
+
+```csharp
+/// <summary>
+/// Create a blank document and populate it with MERGEFIELDS that will accept data when a mail merge is executed.
+/// </summary>
+private static Document CreateSourceDocADOMailMerge()
+{
+    Document doc = new Document();
+    DocumentBuilder builder = new DocumentBuilder(doc);
+
+    builder.Write("Product:\t");
+    builder.InsertField(" MERGEFIELD ProductName");
+    builder.Writeln();
+    builder.InsertField(" MERGEFIELD QuantityPerUnit");
+    builder.Write(" for $");
+    builder.InsertField(" MERGEFIELD UnitPrice");
+
+    return doc;
+}
+```
+
+### See Also {#see-also}
+
+* class [MailMerge](../)
+* namespace [Aspose.Words.MailMerging](../../../aspose.words.mailmerging/)
+* assembly [Aspose.Words](../../../)

@@ -1,0 +1,43 @@
+---
+title: "RenderChoiceFormFieldBorder"
+second_title: "Aspose.Words for .NET"
+description: "Discover how the PdfSaveOptions RenderChoiceFormFieldBorder property enhances PDF form design by controlling choice field borders for better user experience."
+type: docs
+url: "/net/aspose.words.saving/pdfsaveoptions/renderchoiceformfieldborder/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/pdfsaveoptions/renderchoiceformfieldborder/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:53:59+00:00"
+---
+## PdfSaveOptions.RenderChoiceFormFieldBorder property {#pdfsaveoptionsrenderchoiceformfieldborder-property}
+
+Specifies whether to render PDF choice form field border.
+
+```csharp
+public bool RenderChoiceFormFieldBorder { get; set; }
+```
+
+## Remarks {#remarks}
+
+PDF choice form fields are used for export of SDT Combo Box Content Control, SDT Drop-Down List Content Control and legacy Drop-Down Form Field when [`PreserveFormFields`](../preserveformfields/) option is enabled.
+
+The default value is `true`.
+
+## Examples {#examples}
+
+Shows how to render PDF choice form field border.
+
+```csharp
+Document doc = new Document(MyDir + "Legacy drop-down.docx");
+
+PdfSaveOptions saveOptions = new PdfSaveOptions();
+saveOptions.PreserveFormFields = true;
+saveOptions.RenderChoiceFormFieldBorder = true;
+
+doc.Save(ArtifactsDir + "PdfSaveOptions.RenderChoiceFormFieldBorder.pdf", saveOptions);
+```
+
+### See Also {#see-also}
+
+* class [PdfSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

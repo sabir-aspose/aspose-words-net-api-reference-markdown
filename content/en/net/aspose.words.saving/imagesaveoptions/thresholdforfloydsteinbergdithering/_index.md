@@ -1,0 +1,53 @@
+---
+title: "ThresholdForFloydSteinbergDithering"
+second_title: "Aspose.Words for .NET"
+description: "Optimize your images with the ImageSaveOptions Threshold for Floyd-Steinberg Dithering. Control binarization error for stunning results in image processing."
+type: docs
+url: "/net/aspose.words.saving/imagesaveoptions/thresholdforfloydsteinbergdithering/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/imagesaveoptions/thresholdforfloydsteinbergdithering/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:51:55+00:00"
+---
+## ImageSaveOptions.ThresholdForFloydSteinbergDithering property {#imagesaveoptionsthresholdforfloydsteinbergdithering-property}
+
+Gets or sets the threshold that determines the value of the binarization error in the Floyd-Steinberg method. when [`ImageBinarizationMethod`](../../imagebinarizationmethod/) is FloydSteinbergDithering.
+
+```csharp
+public byte ThresholdForFloydSteinbergDithering { get; set; }
+```
+
+## Remarks {#remarks}
+
+The default value is 128.
+
+## Examples {#examples}
+
+Shows how to set the TIFF binarization error threshold when using the Floyd-Steinberg method to render a TIFF image.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+builder.ParagraphFormat.Style = doc.Styles["Heading 1"];
+builder.Writeln("Hello world!");
+builder.InsertImage(ImageDir + "Logo.jpg");
+
+// When we save the document as a TIFF, we can pass a SaveOptions object to
+// adjust the dithering that Aspose.Words will apply when rendering this image.
+// The default value of the "ThresholdForFloydSteinbergDithering" property is 128.
+// Higher values tend to produce darker images.
+ImageSaveOptions options = new ImageSaveOptions(SaveFormat.Tiff)
+{
+    TiffCompression = TiffCompression.Ccitt3,
+    TiffBinarizationMethod = ImageBinarizationMethod.FloydSteinbergDithering,
+    ThresholdForFloydSteinbergDithering = 240
+};
+
+doc.Save(ArtifactsDir + "ImageSaveOptions.FloydSteinbergDithering.tiff", options);
+```
+
+### See Also {#see-also}
+
+* class [ImageSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

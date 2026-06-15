@@ -1,0 +1,109 @@
+---
+title: "Open"
+second_title: "Aspose.Words for .NET"
+description: "Unlock seamless integration with ComHelper's Open method, enabling effortless document loading from files for your COM applications."
+type: docs
+url: "/net/aspose.words/comhelper/open/"
+source_url: "https://reference.aspose.com/words/net/aspose.words/comhelper/open/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T11:02:14+00:00"
+---
+## Open(*string*) {#open_1}
+
+Allows a COM application to load a [`Document`](../../document/) from a file.
+
+```csharp
+public Document Open(string fileName)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| fileName | String | Filename of the document to load. |
+
+### Return Value {#return-value}
+
+A [`Document`](../../document/) object that represents a Word document.
+
+## Remarks {#remarks}
+
+This method is same as calling the [`Document`](../../document/) constructor with a file name parameter.
+
+## Examples {#examples}
+
+Shows how to open documents using the ComHelper class.
+
+```csharp
+// The ComHelper class allows us to load documents from within COM clients.
+ComHelper comHelper = new ComHelper();
+
+// 1 -  Using a local system filename:
+Document doc = comHelper.Open(MyDir + "Document.docx");
+
+Assert.That(doc.GetText().Trim(), Is.EqualTo("Hello World!\r\rHello Word!\r\r\rHello World!"));
+
+// 2 -  From a stream:
+using (FileStream stream = new FileStream(MyDir + "Document.docx", FileMode.Open))
+{
+    doc = comHelper.Open(stream);
+
+    Assert.That(doc.GetText().Trim(), Is.EqualTo("Hello World!\r\rHello Word!\r\r\rHello World!"));
+}
+```
+
+### See Also {#see-also}
+
+* class [Document](../../document/)
+* class [ComHelper](../)
+* namespace [Aspose.Words](../../../aspose.words/)
+* assembly [Aspose.Words](../../../)
+
+---
+
+## Open(*Stream*) {#open}
+
+Allows a COM application to load [`Document`](../../document/) from a stream.
+
+```csharp
+public Document Open(Stream stream)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| stream | Stream | A .NET stream object that contains the document to load. |
+
+### Return Value {#return-value-1}
+
+A [`Document`](../../document/) object that represents a Word document.
+
+## Remarks {#remarks-1}
+
+This method is same as calling the [`Document`](../../document/) constructor with a stream parameter.
+
+## Examples {#examples-1}
+
+Shows how to open documents using the ComHelper class.
+
+```csharp
+// The ComHelper class allows us to load documents from within COM clients.
+ComHelper comHelper = new ComHelper();
+
+// 1 -  Using a local system filename:
+Document doc = comHelper.Open(MyDir + "Document.docx");
+
+Assert.That(doc.GetText().Trim(), Is.EqualTo("Hello World!\r\rHello Word!\r\r\rHello World!"));
+
+// 2 -  From a stream:
+using (FileStream stream = new FileStream(MyDir + "Document.docx", FileMode.Open))
+{
+    doc = comHelper.Open(stream);
+
+    Assert.That(doc.GetText().Trim(), Is.EqualTo("Hello World!\r\rHello Word!\r\r\rHello World!"));
+}
+```
+
+### See Also {#see-also-1}
+
+* class [Document](../../document/)
+* class [ComHelper](../)
+* namespace [Aspose.Words](../../../aspose.words/)
+* assembly [Aspose.Words](../../../)

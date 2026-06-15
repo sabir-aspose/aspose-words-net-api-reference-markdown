@@ -1,0 +1,67 @@
+---
+title: "MarkdownOfficeMathExportMode"
+second_title: "Aspose.Words for .NET"
+description: "Discover how Aspose.Words.Saving.MarkdownOfficeMathExportMode enhances OfficeMath export to Markdown, ensuring accurate and efficient document conversion."
+type: docs
+url: "/net/aspose.words.saving/markdownofficemathexportmode/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/markdownofficemathexportmode/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:52:10+00:00"
+---
+## MarkdownOfficeMathExportMode enumeration {#markdownofficemathexportmode-enumeration}
+
+Specifies how Aspose.Words exports OfficeMath to Markdown.
+
+```csharp
+public enum MarkdownOfficeMathExportMode
+```
+
+### Values {#values}
+
+| Name | Value | Description |
+| --- | --- | --- |
+| Text | `0` | Export OfficeMath as plain text. |
+| Image | `1` | Export OfficeMath as image. |
+| MathML | `2` | Export OfficeMath as MathML. |
+| Latex | `3` | Export OfficeMath as LaTeX. |
+| MarkItDown | `4` | Export OfficeMath as LaTeX that is compatible with MarkItDown. |
+
+## Examples {#examples}
+
+Shows how OfficeMath will be written to the document.
+
+```csharp
+Document doc = new Document(MyDir + "Office math.docx");
+
+MarkdownSaveOptions saveOptions = new MarkdownSaveOptions();
+saveOptions.OfficeMathExportMode = MarkdownOfficeMathExportMode.Image;
+
+doc.Save(ArtifactsDir + "MarkdownSaveOptions.OfficeMathExportMode.md", saveOptions);
+```
+
+Shows how to export OfficeMath object as Latex.
+
+```csharp
+Document doc = new Document(MyDir + "Office math.docx");
+
+MarkdownSaveOptions saveOptions = new MarkdownSaveOptions();
+saveOptions.OfficeMathExportMode = MarkdownOfficeMathExportMode.Latex;
+
+doc.Save(ArtifactsDir + "MarkdownSaveOptions.ExportOfficeMathAsLatex.md", saveOptions);
+```
+
+Shows how to export OfficeMath object as MarkItDown.
+
+```csharp
+Document doc = new Document(MyDir + "Office math.docx");
+
+MarkdownSaveOptions saveOptions = new MarkdownSaveOptions();
+saveOptions.OfficeMathExportMode = MarkdownOfficeMathExportMode.MarkItDown;
+
+doc.Save(ArtifactsDir + "MarkdownSaveOptions.ExportOfficeMathAsMarkItDown.md", saveOptions);
+```
+
+### See Also {#see-also}
+
+* namespace [Aspose.Words.Saving](../../aspose.words.saving/)
+* assembly [Aspose.Words](../../)

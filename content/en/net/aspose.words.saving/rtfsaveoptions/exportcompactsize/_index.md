@@ -1,0 +1,52 @@
+---
+title: "ExportCompactSize"
+second_title: "Aspose.Words for .NET"
+description: "Optimize RTF document size with the ExportCompactSize property. Ensure efficient storage while maintaining text integrity, even with RTL content."
+type: docs
+url: "/net/aspose.words.saving/rtfsaveoptions/exportcompactsize/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/rtfsaveoptions/exportcompactsize/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:54:15+00:00"
+---
+## RtfSaveOptions.ExportCompactSize property {#rtfsaveoptionsexportcompactsize-property}
+
+Allows to make output RTF documents smaller in size, but if they contain RTL (right-to-left) text, it will not be displayed correctly. Default value is `false`.
+
+```csharp
+public bool ExportCompactSize { get; set; }
+```
+
+## Remarks {#remarks}
+
+If the document that you want to convert to RTF using Aspose.Words does not contain right-to-left text in languages like Arabic, then you can set this option to `true` to reduce the size of the resulting RTF.
+
+## Examples {#examples}
+
+Shows how to save a document to .rtf with custom options.
+
+```csharp
+Document doc = new Document(MyDir + "Rendering.docx");
+
+// Create an "RtfSaveOptions" object to pass to the document's "Save" method to modify how we save it to an RTF.
+RtfSaveOptions options = new RtfSaveOptions();
+
+Assert.That(options.SaveFormat, Is.EqualTo(SaveFormat.Rtf));
+
+// Set the "ExportCompactSize" property to "true" to
+// reduce the saved document's size at the cost of right-to-left text compatibility.
+options.ExportCompactSize = true;
+
+// Set the "ExportImagesFotOldReaders" property to "true" to use extra keywords to ensure that our document is
+// compatible with pre-Microsoft Word 97 readers and WordPad.
+// Set the "ExportImagesFotOldReaders" property to "false" to reduce the size of the document,
+// but prevent old readers from being able to read any non-metafile or BMP images that the document may contain.
+options.ExportImagesForOldReaders = exportImagesForOldReaders;
+
+doc.Save(ArtifactsDir + "RtfSaveOptions.ExportImages.rtf", options);
+```
+
+### See Also {#see-also}
+
+* class [RtfSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

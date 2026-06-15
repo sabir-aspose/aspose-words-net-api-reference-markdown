@@ -1,0 +1,23 @@
+{
+  "authority": "https://reference.aspose.com/words/net/",
+  "generated_at": "2026-06-15T11:42:47+00:00",
+  "generator": "examples-rag-platform",
+  "platforms": {
+    "net": {
+      "content": "content/en/net",
+      "language": "en",
+      "manifest": "manifests/net.json",
+      "markdown_files": 4577,
+      "namespaces": 31,
+      "pages": 4579,
+      "partial_generated_files": 0,
+      "status": "completed",
+      "types_completed": 777,
+      "types_discovered": 777,
+      "types_failed": 0,
+      "types_selected": 777
+    }
+  },
+  "product": "words",
+  "schema_version": 1
+}

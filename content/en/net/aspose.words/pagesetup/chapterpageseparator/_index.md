@@ -1,0 +1,42 @@
+---
+title: "ChapterPageSeparator"
+second_title: "Aspose.Words for .NET"
+description: "Discover the ChapterPageSeparator property in PageSetup. Easily customize the separator character between chapter and page numbers for a polished look."
+type: docs
+url: "/net/aspose.words/pagesetup/chapterpageseparator/"
+source_url: "https://reference.aspose.com/words/net/aspose.words/pagesetup/chapterpageseparator/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T11:11:25+00:00"
+---
+## PageSetup.ChapterPageSeparator property {#pagesetupchapterpageseparator-property}
+
+Gets or sets the separator character that appears between the chapter number and the page number.
+
+```csharp
+public ChapterPageSeparator ChapterPageSeparator { get; set; }
+```
+
+## Remarks {#remarks}
+
+Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.
+
+## Examples {#examples}
+
+Shows how to work with page chapters.
+
+```csharp
+Document doc = new Document(MyDir + "Big document.docx");
+
+PageSetup pageSetup = doc.FirstSection.PageSetup;
+
+pageSetup.PageNumberStyle = NumberStyle.UppercaseRoman;
+pageSetup.ChapterPageSeparator = Aspose.Words.ChapterPageSeparator.Colon;
+pageSetup.HeadingLevelForChapter = 1;
+```
+
+### See Also {#see-also}
+
+* enum [ChapterPageSeparator](../../chapterpageseparator/)
+* class [PageSetup](../)
+* namespace [Aspose.Words](../../../aspose.words/)
+* assembly [Aspose.Words](../../../)

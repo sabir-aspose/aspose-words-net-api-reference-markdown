@@ -1,0 +1,56 @@
+---
+title: "ResourceFolder"
+second_title: "Aspose.Words for .NET"
+description: "Discover the HtmlSaveOptions ResourceFolder property for optimal document export. Easily manage images, fonts, and CSS in a designated folder."
+type: docs
+url: "/net/aspose.words.saving/htmlsaveoptions/resourcefolder/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/htmlsaveoptions/resourcefolder/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:51:23+00:00"
+---
+## HtmlSaveOptions.ResourceFolder property {#htmlsaveoptionsresourcefolder-property}
+
+Specifies a physical folder where all resources like images, fonts, and external CSS are saved when a document is exported to HTML. Default is an empty string.
+
+```csharp
+public string ResourceFolder { get; set; }
+```
+
+## Remarks {#remarks}
+
+`ResourceFolder` is the simplest way to specify a folder where all resources should be written. Another way is to use individual properties [`FontsFolder`](../fontsfolder/), [`ImagesFolder`](../imagesfolder/), and [`CssStyleSheetFileName`](../cssstylesheetfilename/).
+
+`ResourceFolder` has a lower priority than folders specified via [`FontsFolder`](../fontsfolder/), [`ImagesFolder`](../imagesfolder/), and [`CssStyleSheetFileName`](../cssstylesheetfilename/). For example, if both `ResourceFolder` and [`FontsFolder`](../fontsfolder/) are specified, fonts will be saved to [`FontsFolder`](../fontsfolder/), while images and CSS will be saved to `ResourceFolder`.
+
+If the folder specified by `ResourceFolder` doesn’t exist, it will be created automatically.
+
+## Examples {#examples}
+
+Shows how to set folders and folder aliases for externally saved resources that Aspose.Words will create when saving a document to HTML.
+
+```csharp
+Document doc = new Document(MyDir + "Rendering.docx");
+
+HtmlSaveOptions options = new HtmlSaveOptions
+{
+    CssStyleSheetType = CssStyleSheetType.External,
+    ExportFontResources = true,
+    ImageResolution = 72,
+    FontResourcesSubsettingSizeThreshold = 0,
+    FontsFolder = ArtifactsDir + "Fonts",
+    ImagesFolder = ArtifactsDir + "Images",
+    ResourceFolder = ArtifactsDir + "Resources",
+    FontsFolderAlias = "http://example.com/fonts",
+    ImagesFolderAlias = "http://example.com/images",
+    ResourceFolderAlias = "http://example.com/resources",
+    ExportOriginalUrlForLinkedImages = true
+};
+
+doc.Save(ArtifactsDir + "HtmlSaveOptions.FolderAlias.html", options);
+```
+
+### See Also {#see-also}
+
+* class [HtmlSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

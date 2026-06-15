@@ -1,0 +1,39 @@
+---
+title: "FilePath"
+second_title: "Aspose.Words for .NET"
+description: "Discover the FileFontSource FilePath property for easy access to your font files. Streamline your design process with this essential tool!"
+type: docs
+url: "/net/aspose.words.fonts/filefontsource/filepath/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.fonts/filefontsource/filepath/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:37:29+00:00"
+---
+## FileFontSource.FilePath property {#filefontsourcefilepath-property}
+
+Path to the font file.
+
+```csharp
+public string FilePath { get; }
+```
+
+## Examples {#examples}
+
+Shows how to use a font file in the local file system as a font source.
+
+```csharp
+FileFontSource fileFontSource = new FileFontSource(MyDir + "Alte DIN 1451 Mittelschrift.ttf", 0);
+
+Document doc = new Document();
+doc.FontSettings = new FontSettings();
+doc.FontSettings.SetFontsSources(new FontSourceBase[] {fileFontSource});
+
+Assert.That(fileFontSource.FilePath, Is.EqualTo(MyDir + "Alte DIN 1451 Mittelschrift.ttf"));
+Assert.That(fileFontSource.Type, Is.EqualTo(FontSourceType.FontFile));
+Assert.That(fileFontSource.Priority, Is.EqualTo(0));
+```
+
+### See Also {#see-also}
+
+* class [FileFontSource](../)
+* namespace [Aspose.Words.Fonts](../../../aspose.words.fonts/)
+* assembly [Aspose.Words](../../../)

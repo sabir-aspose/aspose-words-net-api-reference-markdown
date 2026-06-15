@@ -1,0 +1,63 @@
+---
+title: "IncludeFullPath"
+second_title: "Aspose.Words for .NET"
+description: "Discover the FieldFileName IncludeFullPath property, easily manage file paths with customizable settings for enhanced file handling and organization."
+type: docs
+url: "/net/aspose.words.fields/fieldfilename/includefullpath/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.fields/fieldfilename/includefullpath/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:30:32+00:00"
+---
+## FieldFileName.IncludeFullPath property {#fieldfilenameincludefullpath-property}
+
+Gets or sets whether to include the full file path name.
+
+```csharp
+public bool IncludeFullPath { get; set; }
+```
+
+## Examples {#examples}
+
+Shows how to use FieldOptions to override the default value for the FILENAME field.
+
+```csharp
+Document doc = new Document(MyDir + "Document.docx");
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+builder.MoveToDocumentEnd();
+builder.Writeln();
+
+// This FILENAME field will display the local system file name of the document we loaded.
+FieldFileName field = (FieldFileName)builder.InsertField(FieldType.FieldFileName, true);
+field.Update();
+
+Assert.That(field.GetFieldCode(), Is.EqualTo(" FILENAME "));
+Assert.That(field.Result, Is.EqualTo("Document.docx"));
+
+builder.Writeln();
+
+// By default, the FILENAME field shows the file's name, but not its full local file system path.
+// We can set a flag to make it show the full file path.
+field = (FieldFileName)builder.InsertField(FieldType.FieldFileName, true);
+field.IncludeFullPath = true;
+field.Update();
+
+Assert.That(field.Result, Is.EqualTo(MyDir + "Document.docx"));
+
+// We can also set a value for this property to
+// override the value that the FILENAME field displays.
+doc.FieldOptions.FileName = "FieldOptions.FILENAME.docx";
+field.Update();
+
+Assert.That(field.GetFieldCode(), Is.EqualTo(" FILENAME  \\p"));
+Assert.That(field.Result, Is.EqualTo("FieldOptions.FILENAME.docx"));
+
+doc.UpdateFields();
+doc.Save(ArtifactsDir + doc.FieldOptions.FileName);
+```
+
+### See Also {#see-also}
+
+* class [FieldFileName](../)
+* namespace [Aspose.Words.Fields](../../../aspose.words.fields/)
+* assembly [Aspose.Words](../../../)

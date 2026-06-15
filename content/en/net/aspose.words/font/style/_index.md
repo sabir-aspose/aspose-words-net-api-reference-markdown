@@ -1,0 +1,52 @@
+---
+title: "Style"
+second_title: "Aspose.Words for .NET"
+description: "Discover how to use the Font Style property to customize character styles in your formatting for enhanced text appeal and readability."
+type: docs
+url: "/net/aspose.words/font/style/"
+source_url: "https://reference.aspose.com/words/net/aspose.words/font/style/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T11:08:28+00:00"
+---
+## Font.Style property {#fontstyle-property}
+
+Gets or sets the character style applied to this formatting.
+
+```csharp
+public Style Style { get; set; }
+```
+
+## Examples {#examples}
+
+Applies a double underline to all runs in a document that are formatted with custom character styles.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+// Insert a custom style and apply it to text created using a document builder.
+Style style = doc.Styles.Add(StyleType.Character, "MyStyle");
+style.Font.Color = Color.Red;
+style.Font.Name = "Courier New";
+
+builder.Font.StyleName = "MyStyle";
+builder.Write("This text is in a custom style.");
+
+// Iterate over every run and add a double underline to every custom style.
+foreach (Run run in doc.GetChildNodes(NodeType.Run, true))
+{
+    Style charStyle = run.Font.Style;
+
+    if (!charStyle.BuiltIn)
+        run.Font.Underline = Underline.Double;
+}
+
+doc.Save(ArtifactsDir + "Font.Style.docx");
+```
+
+### See Also {#see-also}
+
+* class [Style](../../style/)
+* class [Font](../)
+* namespace [Aspose.Words](../../../aspose.words/)
+* assembly [Aspose.Words](../../../)

@@ -1,0 +1,49 @@
+---
+title: "Translate"
+second_title: "Aspose.Words for .NET"
+description: "Professional document translation API supporting multiple languages. Translate Word documents accurately with AI-powered language processing."
+type: docs
+url: "/net/aspose.words.ai/aimodel/translate/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.ai/aimodel/translate/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:12:54+00:00"
+---
+## AiModel.Translate method {#aimodeltranslate-method}
+
+Translates the provided document into the specified target language. This operation leverages the connected AI model for content translating.
+
+```csharp
+public abstract Document Translate(Document sourceDocument, Language targetLanguage)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| sourceDocument | Document | The document to be translated. |
+| targetLanguage | Language | The language into which the document will be translated. |
+
+### Return Value {#return-value}
+
+A new [`Document`](../../../aspose.words/document/) object containing the translated document.
+
+## Examples {#examples}
+
+Shows how to translate text using Google models.
+
+```csharp
+Document doc = new Document(MyDir + "Document.docx");
+
+string apiKey = Environment.GetEnvironmentVariable("API_KEY");
+// Use Google generative language models.
+AiModel model = AiModel.Create(AiModelType.GeminiFlashLatest).WithApiKey(apiKey);
+
+Document translatedDoc = model.Translate(doc, Language.Arabic);
+translatedDoc.Save(ArtifactsDir + "AI.AiTranslate.docx");
+```
+
+### See Also {#see-also}
+
+* class [Document](../../../aspose.words/document/)
+* enum [Language](../../language/)
+* class [AiModel](../)
+* namespace [Aspose.Words.AI](../../../aspose.words.ai/)
+* assembly [Aspose.Words](../../../)

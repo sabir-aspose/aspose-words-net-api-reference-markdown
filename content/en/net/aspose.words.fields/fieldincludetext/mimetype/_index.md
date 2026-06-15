@@ -1,0 +1,66 @@
+---
+title: "MimeType"
+second_title: "Aspose.Words for .NET"
+description: "Manage your files effortlessly with the FieldIncludeText MimeType property, allowing you to easily get or set the MIME type for seamless integration."
+type: docs
+url: "/net/aspose.words.fields/fieldincludetext/mimetype/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.fields/fieldincludetext/mimetype/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:32:02+00:00"
+---
+## FieldIncludeText.MimeType property {#fieldincludetextmimetype-property}
+
+Gets or sets the MIME type of the referenced file.
+
+```csharp
+public string MimeType { get; set; }
+```
+
+## Examples {#examples}
+
+Shows how to create an INCLUDETEXT field, and set its properties.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+// Below are two ways to use INCLUDETEXT fields to display the contents of an XML file in the local file system.
+// 1 -  Perform an XSL transformation on an XML document:
+FieldIncludeText fieldIncludeText = CreateFieldIncludeText(builder, MyDir + "CD collection data.xml", false, "text/xml", "XML", "ISO-8859-1");
+fieldIncludeText.XslTransformation = MyDir + "CD collection XSL transformation.xsl";
+
+builder.Writeln();
+
+// 2 -  Use an XPath to take specific elements from an XML document:
+fieldIncludeText = CreateFieldIncludeText(builder, MyDir + "CD collection data.xml", false, "text/xml", "XML", "ISO-8859-1");
+fieldIncludeText.NamespaceMappings = "xmlns:n='myNamespace'";
+fieldIncludeText.XPath = "/catalog/cd/title";
+
+doc.UpdateFields();
+doc.Save(ArtifactsDir + "Field.INCLUDETEXT.docx");
+```
+
+Shows how to create an INCLUDETEXT field, and set its properties (CreateFieldIncludeText).
+
+```csharp
+/// <summary>
+/// Use a document builder to insert an INCLUDETEXT field with custom properties.
+/// </summary>
+public FieldIncludeText CreateFieldIncludeText(DocumentBuilder builder, string sourceFullName, bool lockFields, string mimeType, string textConverter, string encoding)
+{
+    FieldIncludeText fieldIncludeText = (FieldIncludeText)builder.InsertField(FieldType.FieldIncludeText, true);
+    fieldIncludeText.SourceFullName = sourceFullName;
+    fieldIncludeText.LockFields = lockFields;
+    fieldIncludeText.MimeType = mimeType;
+    fieldIncludeText.TextConverter = textConverter;
+    fieldIncludeText.Encoding = encoding;
+
+    return fieldIncludeText;
+}
+```
+
+### See Also {#see-also}
+
+* class [FieldIncludeText](../)
+* namespace [Aspose.Words.Fields](../../../aspose.words.fields/)
+* assembly [Aspose.Words](../../../)

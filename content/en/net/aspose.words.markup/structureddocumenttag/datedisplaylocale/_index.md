@@ -1,0 +1,63 @@
+---
+title: "DateDisplayLocale"
+second_title: "Aspose.Words for .NET"
+description: "Customize date formats with the StructuredDocumentTag DateDisplayLocale property. Enhance user experience by setting preferred language formats effortlessly."
+type: docs
+url: "/net/aspose.words.markup/structureddocumenttag/datedisplaylocale/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.markup/structureddocumenttag/datedisplaylocale/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:45:30+00:00"
+---
+## StructuredDocumentTag.DateDisplayLocale property {#structureddocumenttagdatedisplaylocale-property}
+
+Allows to set/get the language format for the date displayed in this **SDT**.
+
+```csharp
+public int DateDisplayLocale { get; set; }
+```
+
+## Remarks {#remarks}
+
+Accessing this property will only work for Date SDT type.
+
+For all other SDT types exception will occur.
+
+## Examples {#examples}
+
+Shows how to prompt the user to enter a date with a structured document tag.
+
+```csharp
+Document doc = new Document();
+
+// Insert a structured document tag that prompts the user to enter a date.
+// In Microsoft Word, this element is known as a "Date picker content control".
+// When we click on the arrow on the right end of this tag in Microsoft Word,
+// we will see a pop up in the form of a clickable calendar.
+// We can use that popup to select a date that the tag will display.
+StructuredDocumentTag sdtDate = new StructuredDocumentTag(doc, SdtType.Date, MarkupLevel.Inline);
+
+// Display the date, according to the Saudi Arabian Arabic locale.
+sdtDate.DateDisplayLocale = CultureInfo.GetCultureInfo("ar-SA").LCID;
+
+// Set the format with which to display the date.
+sdtDate.DateDisplayFormat = "dd MMMM, yyyy";
+sdtDate.DateStorageFormat = SdtDateStorageFormat.DateTime;
+
+// Display the date according to the Hijri calendar.
+sdtDate.CalendarType = SdtCalendarType.Hijri;
+
+// Before the user chooses a date in Microsoft Word, the tag will display the text "Click here to enter a date.".
+// According to the tag's calendar, set the "FullDate" property to get the tag to display a default date.
+sdtDate.FullDate = new DateTime(1440, 10, 20);
+
+DocumentBuilder builder = new DocumentBuilder(doc);
+builder.InsertNode(sdtDate);
+
+doc.Save(ArtifactsDir + "StructuredDocumentTag.Date.docx");
+```
+
+### See Also {#see-also}
+
+* class [StructuredDocumentTag](../)
+* namespace [Aspose.Words.Markup](../../../aspose.words.markup/)
+* assembly [Aspose.Words](../../../)

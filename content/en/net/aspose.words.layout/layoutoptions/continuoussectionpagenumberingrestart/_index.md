@@ -1,0 +1,45 @@
+---
+title: "ContinuousSectionPageNumberingRestart"
+second_title: "Aspose.Words for .NET"
+description: "Discover the LayoutOptions ContinuousSectionPageNumberingRestart property for seamless page numbering control in continuous sections. Optimize your document layout today!"
+type: docs
+url: "/net/aspose.words.layout/layoutoptions/continuoussectionpagenumberingrestart/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.layout/layoutoptions/continuoussectionpagenumberingrestart/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:39:19+00:00"
+---
+## LayoutOptions.ContinuousSectionPageNumberingRestart property {#layoutoptionscontinuoussectionpagenumberingrestart-property}
+
+Gets or sets the mode of behavior for computing page numbers when a continuous section restarts the page numbering.
+
+```csharp
+public ContinuousSectionRestart ContinuousSectionPageNumberingRestart { get; set; }
+```
+
+## Remarks {#remarks}
+
+The default value is Always. It matches the behavior of MS Word 2019 which was the latest version at the moment the option was introduced. Older page numbering logic demonstrated by MS Word 2016 is available via this option. Please [`ContinuousSectionRestart`](../../continuoussectionrestart/) for the behavior description.
+
+## Examples {#examples}
+
+Shows how to control page numbering in a continuous section.
+
+```csharp
+Document doc = new Document(MyDir + "Continuous section page numbering.docx");
+
+// By default Aspose.Words behavior matches the Microsoft Word 2019.
+// If you need old Aspose.Words behavior, repetitive Microsoft Word 2016, use 'ContinuousSectionRestart.FromNewPageOnly'.
+// Page numbering restarts only if there is no other content before the section on the page where the section starts,
+// because of that the numbering will reset to 2 from the second page.
+doc.LayoutOptions.ContinuousSectionPageNumberingRestart = ContinuousSectionRestart.FromNewPageOnly;
+doc.UpdatePageLayout();
+
+doc.Save(ArtifactsDir + "Layout.RestartPageNumberingInContinuousSection.pdf");
+```
+
+### See Also {#see-also}
+
+* enum [ContinuousSectionRestart](../../continuoussectionrestart/)
+* class [LayoutOptions](../)
+* namespace [Aspose.Words.Layout](../../../aspose.words.layout/)
+* assembly [Aspose.Words](../../../)

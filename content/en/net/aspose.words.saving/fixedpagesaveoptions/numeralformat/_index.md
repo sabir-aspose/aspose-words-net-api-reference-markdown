@@ -1,0 +1,56 @@
+---
+title: "NumeralFormat"
+second_title: "Aspose.Words for .NET"
+description: "Discover the FixedPageSaveOptions NumeralFormat property to customize numeral rendering. Easily switch to European numerals for enhanced document presentation."
+type: docs
+url: "/net/aspose.words.saving/fixedpagesaveoptions/numeralformat/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/fixedpagesaveoptions/numeralformat/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:50:09+00:00"
+---
+## FixedPageSaveOptions.NumeralFormat property {#fixedpagesaveoptionsnumeralformat-property}
+
+Gets or sets [`NumeralFormat`](../../numeralformat/) used for rendering of numerals. European numerals are used by default.
+
+```csharp
+public NumeralFormat NumeralFormat { get; set; }
+```
+
+## Remarks {#remarks}
+
+If the value of this property is changed and page layout is already built then [`UpdatePageLayout`](../../../aspose.words/document/updatepagelayout/) is invoked automatically to update any changes.
+
+## Examples {#examples}
+
+Shows how to set the numeral format used when saving to PDF.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+builder.Font.LocaleId = new CultureInfo("ar-AR").LCID;
+builder.Writeln("1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 50, 100");
+
+// Create a "PdfSaveOptions" object that we can pass to the document's "Save" method
+// to modify how that method converts the document to .PDF.
+PdfSaveOptions options = new PdfSaveOptions();
+
+// Set the "NumeralFormat" property to "NumeralFormat.ArabicIndic" to
+// use glyphs from the U+0660 to U+0669 range as numbers.
+// Set the "NumeralFormat" property to "NumeralFormat.Context" to
+// look up the locale to determine what number of glyphs to use.
+// Set the "NumeralFormat" property to "NumeralFormat.EasternArabicIndic" to
+// use glyphs from the U+06F0 to U+06F9 range as numbers.
+// Set the "NumeralFormat" property to "NumeralFormat.European" to use european numerals.
+// Set the "NumeralFormat" property to "NumeralFormat.System" to determine the symbol set from regional settings.
+options.NumeralFormat = numeralFormat;
+
+doc.Save(ArtifactsDir + "PdfSaveOptions.SetNumeralFormat.pdf", options);
+```
+
+### See Also {#see-also}
+
+* enum [NumeralFormat](../../numeralformat/)
+* class [FixedPageSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

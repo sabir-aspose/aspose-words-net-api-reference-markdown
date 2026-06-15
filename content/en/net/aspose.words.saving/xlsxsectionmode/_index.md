@@ -1,0 +1,44 @@
+---
+title: "XlsxSectionMode"
+second_title: "Aspose.Words for .NET"
+description: "Discover how the Aspose.Words XlsxSectionMode enum optimizes document saving in XLSX format, enhancing your workflow and document management."
+type: docs
+url: "/net/aspose.words.saving/xlsxsectionmode/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/xlsxsectionmode/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:55:23+00:00"
+---
+## XlsxSectionMode enumeration {#xlsxsectionmode-enumeration}
+
+Specifies how sections are handled when saving a document in the XLSX format.
+
+```csharp
+public enum XlsxSectionMode
+```
+
+### Values {#values}
+
+| Name | Value | Description |
+| --- | --- | --- |
+| MultipleWorksheets | `0` | Specifies that a separate worksheet is created for each section of a document. |
+| SingleWorksheet | `1` | Specifies that all sections of a document are saved on one worksheet. |
+
+## Examples {#examples}
+
+Shows how to save document as a separate worksheets.
+
+```csharp
+Document doc = new Document(MyDir + "Big document.docx");
+
+// Each section of a document will be created as a separate worksheet.
+// Use 'SingleWorksheet' to display all document on one worksheet.
+XlsxSaveOptions xlsxSaveOptions = new XlsxSaveOptions();
+xlsxSaveOptions.SectionMode = XlsxSectionMode.MultipleWorksheets;
+
+doc.Save(ArtifactsDir + "XlsxSaveOptions.SelectionMode.xlsx", xlsxSaveOptions);
+```
+
+### See Also {#see-also}
+
+* namespace [Aspose.Words.Saving](../../aspose.words.saving/)
+* assembly [Aspose.Words](../../)

@@ -1,0 +1,50 @@
+---
+title: "Zip64Mode"
+second_title: "Aspose.Words for .NET"
+description: "Discover the OoxmlSaveOptions Zip64Mode property to enhance your document's output with ZIP64 format. Optimize large files effortlessly!"
+type: docs
+url: "/net/aspose.words.saving/ooxmlsaveoptions/zip64mode/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.saving/ooxmlsaveoptions/zip64mode/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:52:52+00:00"
+---
+## OoxmlSaveOptions.Zip64Mode property {#ooxmlsaveoptionszip64mode-property}
+
+Specifies whether or not to use ZIP64 format extensions for the output document. The default value is Never.
+
+```csharp
+public Zip64Mode Zip64Mode { get; set; }
+```
+
+## Examples {#examples}
+
+Shows how to use ZIP64 format extensions.
+
+```csharp
+Random random = new Random();
+DocumentBuilder builder = new DocumentBuilder();
+
+for (int i = 0; i < 10000; i++)
+{
+    using (Bitmap bmp = new Bitmap(5, 5))
+    using (Graphics g = Graphics.FromImage(bmp))
+    {
+        g.Clear(Color.FromArgb(random.Next(0, 254), random.Next(0, 254), random.Next(0, 254)));
+        using (MemoryStream ms = new MemoryStream())
+        {
+            bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+            builder.InsertImage(ms.ToArray());
+        }
+    }
+}
+
+builder.Document.Save(ArtifactsDir + "OoxmlSaveOptions.Zip64ModeOption.docx", 
+    new OoxmlSaveOptions { Zip64Mode = Zip64Mode.Always });
+```
+
+### See Also {#see-also}
+
+* enum [Zip64Mode](../../zip64mode/)
+* class [OoxmlSaveOptions](../)
+* namespace [Aspose.Words.Saving](../../../aspose.words.saving/)
+* assembly [Aspose.Words](../../../)

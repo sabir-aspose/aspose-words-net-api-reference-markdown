@@ -1,0 +1,28 @@
+---
+title: "Aspose.Words.DigitalSignatures"
+second_title: "Aspose.Words for .NET"
+description: "Discover the Aspose.Words.DigitalSignatures namespace for easy document signing and signature verification, ensuring security and authenticity in your workflows."
+type: docs
+url: "/net/aspose.words.digitalsignatures/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.digitalsignatures/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:12:34+00:00"
+---
+The **Aspose.Words.DigitalSignatures** namespace provides classes to sign documents and verify signatures.
+
+## Classes {#classes}
+
+| Class | Description |
+| --- | --- |
+| [CertificateHolder](./certificateholder/) | Represents a holder of **X509Certificate2** instance. |
+| [DigitalSignature](./digitalsignature/) | Represents a digital signature on a document and the result of its verification. |
+| [DigitalSignatureCollection](./digitalsignaturecollection/) | Provides a read-only collection of digital signatures attached to a document. |
+| [DigitalSignatureUtil](./digitalsignatureutil/) | Provides methods for signing document. |
+| [SignOptions](./signoptions/) | Allows to specify options for document signing. |
+
+## Enumeration {#enumeration}
+
+| Enumeration | Description |
+| --- | --- |
+| [DigitalSignatureType](./digitalsignaturetype/) | Specifies the type of a digital signature. |
+| [XmlDsigLevel](./xmldsiglevel/) | Specifies the level of a digital signature based on XML-DSig standard. |

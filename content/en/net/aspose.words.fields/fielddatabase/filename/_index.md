@@ -1,0 +1,73 @@
+---
+title: "FileName"
+second_title: "Aspose.Words for .NET"
+description: "Discover the FieldDatabase FileName property to easily manage your database's full path and file name, enhancing your data organization and access."
+type: docs
+url: "/net/aspose.words.fields/fielddatabase/filename/"
+source_url: "https://reference.aspose.com/words/net/aspose.words.fields/fielddatabase/filename/"
+generated_from: "online-reference"
+fetched_at: "2026-06-15T10:29:18+00:00"
+---
+## FieldDatabase.FileName property {#fielddatabasefilename-property}
+
+Gets or sets the complete path and file name of the database
+
+```csharp
+public string FileName { get; set; }
+```
+
+## Examples {#examples}
+
+Shows how to extract data from a database and insert it as a field into a document.
+
+```csharp
+Document doc = new Document();
+DocumentBuilder builder = new DocumentBuilder(doc);
+
+// This DATABASE field will run a query on a database, and display the result in a table.
+FieldDatabase field = (FieldDatabase)builder.InsertField(FieldType.FieldDatabase, true);
+field.FileName = DatabaseDir + "Northwind.db";
+field.Connection = "DSN=Northwind";
+field.Query = "SELECT * FROM [Products]";
+
+Assert.That(field.GetFieldCode(), Is.EqualTo($" DATABASE  \\d {DatabaseDir.Replace("\\", "\\\\") + "Northwind.db"} \\c DSN=Northwind \\s \"SELECT * FROM [Products]\""));
+
+// Insert another DATABASE field with a more complex query that sorts all products in descending order by gross sales.
+field = (FieldDatabase)builder.InsertField(FieldType.FieldDatabase, true);
+field.FileName = DatabaseDir + "Northwind.db";
+field.Connection = "DSN=Northwind";
+field.Query =
+    "SELECT [Products].ProductName, printf('$%,.2f', SUM([Order Details].UnitPrice * (1 - [Order Details].Discount) * [Order Details].Quantity)) AS GrossSales " +
+    "FROM [Products] " +
+    "LEFT JOIN [Order Details] ON [Products].[ProductID] = [Order Details].[ProductID] " +
+    "GROUP BY [Products].ProductName " +
+    "ORDER BY SUM([Order Details].UnitPrice * (1 - [Order Details].Discount) * [Order Details].Quantity) DESC";
+
+// These properties have the same function as LIMIT and TOP clauses.
+// Configure them to display only rows 1 to 10 of the query result in the field's table.
+field.FirstRecord = "1";
+field.LastRecord = "10";
+
+// This property is the index of the format we want to use for our table. The list of table formats is in the "Table AutoFormat..." menu
+// that shows up when we create a DATABASE field in Microsoft Word. Index #10 corresponds to the "Colorful 3" format.
+field.TableFormat = "10";
+
+// The FormatAttribute property is a string representation of an integer which stores multiple flags.
+// We can patrially apply the format which the TableFormat property points to by setting different flags in this property.
+// The number we use is the sum of a combination of values corresponding to different aspects of the table style.
+// 63 represents 1 (borders) + 2 (shading) + 4 (font) + 8 (color) + 16 (autofit) + 32 (heading rows).
+field.FormatAttributes = "63";
+field.InsertHeadings = true;
+field.InsertOnceOnMailMerge = true;
+
+doc.FieldOptions.FieldDatabaseProvider = new SqliteFieldDatabaseProvider();
+doc.UpdateFields();
+
+doc.Save(ArtifactsDir + "Field.DATABASE.docx");
+```
+
+### See Also {#see-also}
+
+* class [FieldDatabase](../)
+* namespace [Aspose.Words.Fields](../../../aspose.words.fields/)
+* assembly [Aspose.Words](../../../)
